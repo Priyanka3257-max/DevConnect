@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Availability Management – DevConnect</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Availability Management</h1>
+        <p class="page-subtitle">Update your project bandwidth and monitor real-time engineering team capacity.</p>
+      </div>
+      <div class="badge badge-blue">Real-Time Socket.IO Sync Active</div>
+    </div>
+
+    <div class="dashboard-grid" style="margin-bottom:24px;">
+      <section class="card col-span-6">
+        <div class="card-header">
+          <h2 class="card-title">Update My Availability</h2>
+          <span id="my-last-updated" style="font-size:0.8rem;color:var(--slate-500);"></span>
+        </div>
+        <form id="availability-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="avail-status">Current Status</label>
+              <select id="avail-status" class="form-control" required>
+                <option value="Available">Available – Open to new projects</option>
+                <option value="Partially Available">Partially Available – Limited hours</option>
+                <option value="Busy">Busy – Working on a project</option>
+                <option value="Unavailable">Unavailable – Not accepting requests</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="avail-hours">Available Hours / Week</label>
+              <input type="number" id="avail-hours" class="form-control" min="0" max="80" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="avail-commitments">Current Commitments / Notes</label>
+            <textarea id="avail-commitments" class="form-control" placeholder="Describe active sprint work, code freezes, or preferred project focus..."></textarea>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <span class="form-hint" style="margin:0;">Unavailable developers cannot be added to projects without acceptance.</span>
+            <button type="submit" class="btn btn-primary" id="avail-save-btn">Save &amp; Broadcast Status</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card col-span-6">
+        <div class="card-header">
+          <h2 class="card-title">My Active Project Commitments</h2>
+          <a href="/projects.html" class="btn btn-ghost btn-sm">View Projects</a>
+        </div>
+        <div id="my-commitments-list"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-header" style="flex-wrap:wrap;">
+        <div>
+          <h2 class="card-title">Organization Availability Board</h2>
+          <p style="margin:2px 0 0;font-size:0.82rem;color:var(--slate-500);">Updates automatically whenever a colleague changes their status.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <select id="board-status-filter" class="form-control" style="width:auto;">
+            <option value="">All Statuses</option>
+            <option value="Available">Available</option>
+            <option value="Partially Available">Partially Available</option>
+            <option value="Busy">Busy</option>
+            <option value="Unavailable">Unavailable</option>
+          </select>
+          <select id="board-dept-filter" class="form-control" style="width:auto;">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Developer</th>
+              <th>Department &amp; Role</th>
+              <th>Status</th>
+              <th>Weekly Capacity</th>
+              <th>Current Commitments &amp; Projects</th>
+              <th>Last Updated</th>
+            </tr>
+          </thead>
+          <tbody id="availability-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/availability.js"></script>
+</body>
+</html>

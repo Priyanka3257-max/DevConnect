@@ -1,0 +1,16 @@
+{
+  "name": "devconnect",
+  "version": "1.0.0",
+  "description": "DevConnect – Internal Developer Collaboration & Team Formation Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node database/seed.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "socket.io": "^4.8.1"
+  }
+}

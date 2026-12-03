@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications – DevConnect</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Notifications</h1>
+        <p class="page-subtitle">Stay informed about project invitations, collaboration requests, team updates, and messages.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <select id="notif-filter" class="form-control" style="width:auto;">
+          <option value="all">All Notifications</option>
+          <option value="unread">Unread Only</option>
+        </select>
+        <button type="button" class="btn btn-secondary" id="mark-all-read-btn">Mark All as Read</button>
+      </div>
+    </div>
+
+    <div class="card" id="notifications-container"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/notifications.js"></script>
+</body>
+</html>

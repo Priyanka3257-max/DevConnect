@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – DevConnect</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px;">
+      <div class="brand-logo">DC</div>
+      <div>
+        <div style="font-weight:800;font-size:1.2rem;color:var(--navy-900);">DevConnect</div>
+        <div style="font-size:0.78rem;color:var(--slate-500);">Internal Developer Collaboration Portal</div>
+      </div>
+    </div>
+
+    <h1 style="margin:0 0 6px;font-size:1.35rem;">Employee Sign In</h1>
+    <p style="margin:0 0 20px;color:var(--slate-500);font-size:0.88rem;">
+      Sign in with your official email or Employee ID.
+    </p>
+
+    <div id="auth-alert" class="alert alert-error"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="login-identifier">Official Email or Employee ID</label>
+        <input type="text" id="login-identifier" class="form-control" placeholder="e.g. aarav.sharma@devconnect.io or DEV-1001" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="login-submit-btn">Sign In to Workspace</button>
+    </form>
+
+    <div style="margin-top:20px;padding:12px 14px;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;">
+      <div style="font-size:0.78rem;font-weight:700;color:var(--navy-800);margin-bottom:8px;">Quick Demo Accounts (Password: <code>DevPass123!</code>)</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm demo-fill-btn" data-email="aarav.sharma@devconnect.io">Aarav (DEV-1001)</button>
+        <button type="button" class="btn btn-secondary btn-sm demo-fill-btn" data-email="maya.chen@devconnect.io">Maya (DEV-1002)</button>
+        <button type="button" class="btn btn-secondary btn-sm demo-fill-btn" data-email="sofia.rodriguez@devconnect.io">Sofia (DEV-1006)</button>
+      </div>
+    </div>
+
+    <p style="margin:20px 0 0;text-align:center;font-size:0.875rem;color:var(--slate-600);">
+      New to the organization? <a href="/register.html" style="font-weight:600;">Create employee account</a>
+    </p>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

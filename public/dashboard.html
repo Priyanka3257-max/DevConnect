@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – DevConnect</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="welcome-heading">Engineering Dashboard</h1>
+        <p class="page-subtitle" id="welcome-subtitle">Live overview of developer availability, projects, invitations, and messages.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/developers.html" class="btn btn-secondary">Find Developers</a>
+        <a href="/availability.html" class="btn btn-secondary">Check Availability</a>
+        <a href="/messages.html" class="btn btn-secondary">Open Messages</a>
+        <a href="/projects.html?new=1" class="btn btn-primary">+ Create Project</a>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="dashboard-stats">
+      <div class="stat-card"><span class="stat-label">Registered Developers</span><span class="stat-value" id="stat-total">--</span><span class="stat-meta">Across all departments</span></div>
+      <div class="stat-card"><span class="stat-label">Available Now</span><span class="stat-value" style="color:var(--emerald-600);" id="stat-available">--</span><span class="stat-meta" id="stat-partial-meta">Open to new projects</span></div>
+      <div class="stat-card"><span class="stat-label">Currently Busy</span><span class="stat-value" style="color:var(--orange-600);" id="stat-busy">--</span><span class="stat-meta" id="stat-unavail-meta">Active sprint commitments</span></div>
+      <div class="stat-card"><span class="stat-label">Active Projects</span><span class="stat-value" style="color:var(--blue-600);" id="stat-projects">--</span><span class="stat-meta">Planning, Recruiting &amp; Active</span></div>
+      <div class="stat-card"><span class="stat-label">Pending Invitations</span><span class="stat-value" id="stat-invites">--</span><span class="stat-meta">Awaiting your response</span></div>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="card col-span-7">
+        <div class="card-header">
+          <h2 class="card-title">Pending Invitations &amp; Collaboration Requests</h2>
+          <a href="/projects.html" class="btn btn-ghost btn-sm">View All Projects</a>
+        </div>
+        <div id="pending-invitations-list"></div>
+      </section>
+
+      <section class="card col-span-5">
+        <div class="card-header">
+          <h2 class="card-title">Recent Conversations</h2>
+          <a href="/messages.html" class="btn btn-ghost btn-sm">Open Chat</a>
+        </div>
+        <div id="recent-conversations-list"></div>
+      </section>
+
+      <section class="card col-span-6">
+        <div class="card-header">
+          <h2 class="card-title">My Active Projects</h2>
+          <a href="/projects.html" class="btn btn-ghost btn-sm">Manage Teams</a>
+        </div>
+        <div id="my-projects-list"></div>
+      </section>
+
+      <section class="card col-span-6">
+        <div class="card-header">
+          <h2 class="card-title">Recent Notifications</h2>
+          <a href="/notifications.html" class="btn btn-ghost btn-sm">View All</a>
+        </div>
+        <div id="recent-notifications-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Developers – DevConnect</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Developer Directory</h1>
+        <p class="page-subtitle">Discover colleagues by technical skills, department, experience, and live availability.</p>
+      </div>
+      <div id="directory-count" class="badge badge-slate">Loading...</div>
+    </div>
+
+    <div class="filter-bar">
+      <div>
+        <label class="form-label" for="filter-search">Search Name, Role, or Stack</label>
+        <input type="search" id="filter-search" class="form-control" placeholder="Search e.g. Maya, Node.js, Security..." />
+      </div>
+      <div>
+        <label class="form-label" for="filter-skill">Technical Skill</label>
+        <select id="filter-skill" class="form-control">
+          <option value="">All Skills</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label" for="filter-dept">Department</label>
+        <select id="filter-dept" class="form-control">
+          <option value="">All Departments</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label" for="filter-exp">Experience</label>
+        <select id="filter-exp" class="form-control">
+          <option value="">Any Experience</option>
+          <option value="0-2">0 - 2 Years</option>
+          <option value="3-5">3 - 5 Years</option>
+          <option value="6+">6+ Years</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label" for="filter-avail">Availability</label>
+        <select id="filter-avail" class="form-control">
+          <option value="">All Statuses</option>
+          <option value="Available">Available</option>
+          <option value="Partially Available">Partially Available</option>
+          <option value="Busy">Busy</option>
+          <option value="Unavailable">Unavailable</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" id="reset-filters-btn" class="btn btn-secondary">Reset</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="developers-grid"></div>
+  </div>
+
+  <!-- Developer Profile Modal -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="pm-title">Developer Profile</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="pm-close">&times;</button>
+      </div>
+      <div class="modal-body" id="pm-body"></div>
+      <div class="modal-footer" id="pm-footer"></div>
+    </div>
+  </div>
+
+  <!-- Collaboration Request Modal -->
+  <div class="modal-backdrop" id="collab-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="cm-title">Send Collaboration Request</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="cm-close">&times;</button>
+      </div>
+      <form id="collab-form">
+        <div class="modal-body">
+          <input type="hidden" id="cm-target-id" />
+          <div class="form-group">
+            <label class="form-label" for="cm-project">Request Type / Project</label>
+            <select id="cm-project" class="form-control">
+              <option value="">Direct Collaboration Request (General)</option>
+            </select>
+            <div class="form-hint">Choose one of your created projects to send a project team invitation, or send a general collaboration request.</div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="cm-message">Message</label>
+            <textarea id="cm-message" class="form-control" placeholder="Share context on the project, goals, or expected time commitment..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cm-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="cm-submit">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/developers.js"></script>
+</body>
+</html>

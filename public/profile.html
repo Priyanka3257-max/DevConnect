@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile – DevConnect</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="page-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">My Developer Profile</h1>
+        <p class="page-subtitle">Keep your technical stack, experience, and introduction up to date for team discovery.</p>
+      </div>
+      <a href="/availability.html" class="btn btn-secondary">Manage Availability</a>
+    </div>
+
+    <div class="dashboard-grid">
+      <section class="card col-span-5">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--slate-200);">
+          <div id="profile-avatar-preview"></div>
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;" id="preview-name">--</h2>
+            <div style="font-size:0.9rem;color:var(--slate-600);" id="preview-role">--</div>
+            <div style="font-size:0.8rem;color:var(--slate-500);margin-top:2px;" id="preview-emp">--</div>
+          </div>
+          <div id="preview-status-badge"></div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="form-label">Technical Skills</div>
+          <div class="skill-tags" id="preview-skills"></div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="form-label">My Project Teams</div>
+          <div id="profile-projects-list"></div>
+        </div>
+      </section>
+
+      <section class="card col-span-7">
+        <div class="card-header">
+          <h2 class="card-title">Edit Profile Details</h2>
+        </div>
+
+        <form id="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="prof-name">Full Name</label>
+              <input type="text" id="prof-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-empid">Employee ID (Read-only)</label>
+              <input type="text" id="prof-empid" class="form-control" disabled />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="prof-email">Official Email (Read-only)</label>
+              <input type="email" id="prof-email" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-exp">Years of Experience</label>
+              <input type="number" id="prof-exp" class="form-control" min="0" max="60" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="prof-role">Job Role</label>
+              <input type="text" id="prof-role" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-dept">Department</label>
+              <select id="prof-dept" class="form-control" required>
+                <option value="Platform Engineering">Platform Engineering</option>
+                <option value="Product Engineering">Product Engineering</option>
+                <option value="Cloud Infrastructure">Cloud Infrastructure</option>
+                <option value="AI & Data">AI &amp; Data</option>
+                <option value="Security & Compliance">Security &amp; Compliance</option>
+                <option value="Mobile Engineering">Mobile Engineering</option>
+                <option value="Quality Engineering">Quality Engineering</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prof-avatar">Profile Photo / Avatar URL (Optional)</label>
+            <input type="text" id="prof-avatar" class="form-control" placeholder="https://... or leave blank for initials badge" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prof-langs">Programming Languages</label>
+            <input type="text" id="prof-langs" class="form-control" placeholder="e.g. JavaScript, TypeScript, Python, Go" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prof-tools">Frameworks &amp; Tools</label>
+            <input type="text" id="prof-tools" class="form-control" placeholder="e.g. Node.js, Express.js, Socket.IO, SQLite, Docker" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prof-skills">Searchable Technical Skills (comma-separated)</label>
+            <input type="text" id="prof-skills" class="form-control" placeholder="e.g. Node.js, TypeScript, Express.js, SQLite, Docker" />
+            <div class="form-hint">These skills are used to match you with colleagues and project teams.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prof-bio">Short Professional Introduction</label>
+            <textarea id="prof-bio" class="form-control" placeholder="Share your engineering focus, strengths, and interests..."></textarea>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary" id="prof-save-btn">Save Profile</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – DevConnect</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card wide">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+      <div class="brand-logo">DC</div>
+      <div>
+        <div style="font-weight:800;font-size:1.2rem;color:var(--navy-900);">DevConnect</div>
+        <div style="font-size:0.78rem;color:var(--slate-500);">Employee Onboarding &amp; Profile Registration</div>
+      </div>
+    </div>
+
+    <h1 style="margin:0 0 6px;font-size:1.35rem;">Create Developer Account</h1>
+    <p style="margin:0 0 20px;color:var(--slate-500);font-size:0.88rem;">
+      Register with your unique Employee ID and official email address.
+    </p>
+
+    <div id="auth-alert" class="alert alert-error"></div>
+
+    <form id="register-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" class="form-control" placeholder="e.g. Jordan Lee" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-empid">Employee ID</label>
+          <input type="text" id="reg-empid" class="form-control" placeholder="e.g. DEV-1025" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Official Email</label>
+        <input type="email" id="reg-email" class="form-control" placeholder="e.g. jordan.lee@devconnect.io" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="reg-role">Job Role</label>
+          <input type="text" id="reg-role" class="form-control" placeholder="e.g. Full-Stack Engineer" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-dept">Department</label>
+          <select id="reg-dept" class="form-control" required>
+            <option value="">Select department...</option>
+            <option value="Platform Engineering">Platform Engineering</option>
+            <option value="Product Engineering">Product Engineering</option>
+            <option value="Cloud Infrastructure">Cloud Infrastructure</option>
+            <option value="AI & Data">AI &amp; Data</option>
+            <option value="Security & Compliance">Security &amp; Compliance</option>
+            <option value="Mobile Engineering">Mobile Engineering</option>
+            <option value="Quality Engineering">Quality Engineering</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-password">Password</label>
+        <input type="password" id="reg-password" class="form-control" placeholder="Minimum 6 characters" minlength="6" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="reg-submit-btn">Create Account &amp; Enter Workspace</button>
+    </form>
+
+    <p style="margin:20px 0 0;text-align:center;font-size:0.875rem;color:var(--slate-600);">
+      Already registered? <a href="/login.html" style="font-weight:600;">Sign in here</a>
+    </p>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

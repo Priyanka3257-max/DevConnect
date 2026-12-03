@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevConnect – Developer Collaboration &amp; Team Formation</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="public-nav">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="brand-logo">DC</div>
+      <div>
+        <div class="brand-name">DevConnect</div>
+        <div class="brand-sub">Internal Engineering Workspace</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <a href="/login.html" class="btn btn-secondary btn-sm">Sign In</a>
+      <a href="/register.html" class="btn btn-primary btn-sm">Employee Sign Up</a>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-container">
+      <div>
+        <span class="badge badge-blue" style="margin-bottom:16px;">Internal Software Engineering Platform</span>
+        <h1 style="font-size:2.5rem;line-height:1.15;margin:0 0 16px;letter-spacing:-0.03em;">
+          Discover Skills. Check Bandwidth. Form High-Impact Engineering Teams.
+        </h1>
+        <p style="font-size:1.05rem;color:var(--slate-300);margin:0 0 28px;max-width:560px;">
+          DevConnect connects developers across departments—making it effortless to find colleagues with the right stack, see real-time availability, send project invitations, and collaborate in dedicated team channels.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/login.html" class="btn btn-primary">Launch Workspace</a>
+          <a href="/register.html" class="btn btn-secondary">Register Employee Account</a>
+        </div>
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14);color:var(--white);">
+        <h3 style="margin:0 0 14px;font-size:1.05rem;">Platform Capabilities</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:0.9rem;color:var(--slate-200);">
+          <div style="padding:10px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.08);">
+            <strong style="color:var(--white);">Developer Discovery</strong><br />
+            Filter colleagues by technical skills, department, experience, and live availability.
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.08);">
+            <strong style="color:var(--white);">Consent-First Team Formation</strong><br />
+            Match required project skills, send invitations, track remaining slots, and manage teams.
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.08);">
+            <strong style="color:var(--white);">Real-Time Messaging &amp; Availability</strong><br />
+            Instant 1-on-1 DMs, project team channels, typing indicators, and live status broadcasts via Socket.IO.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main style="max-width:1140px;margin:48px auto;padding:0 24px;">
+    <div class="cards-grid">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:8px;">1. Rich Developer Profiles</h3>
+        <p style="margin:0;color:var(--slate-600);font-size:0.9rem;">
+          Highlight programming languages, frameworks, years of experience, department, and current project commitments.
+        </p>
+      </div>
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:8px;">2. Live Availability Indicators</h3>
+        <p style="margin:0;color:var(--slate-600);font-size:0.9rem;">
+          Switch between Available, Partially Available, Busy, and Unavailable with weekly capacity hours updated in real time.
+        </p>
+      </div>
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:8px;">3. Unified Team Chat &amp; Alerts</h3>
+        <p style="margin:0;color:var(--slate-600);font-size:0.9rem;">
+          Every formed project automatically provisions a private team channel alongside 1-on-1 developer conversations.
+        </p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
